@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>France Electric & Industrial Services — Redesign Concept</title>
+  <meta name="description" content="Concept de redesign ultra-moderne pour France Electric & Industrial Services: infrastructure électrique, fibre optique, data centers et sites industriels." />
+  <style>
+    :root{
+      --bg:#050914;
+      --bg-2:#07111f;
+      --panel:rgba(255,255,255,.065);
+      --panel-2:rgba(255,255,255,.095);
+      --line:rgba(141,213,255,.22);
+      --line-2:rgba(255,255,255,.12);
+      --text:#eef7ff;
+      --muted:#9cb3c7;
+      --soft:#d6edff;
+      --blue:#31b8ff;
+      --cyan:#48ffe2;
+      --orange:#ffad66;
+      --green:#68ffae;
+      --danger:#ff637d;
+      --shadow:0 24px 90px rgba(0,0,0,.44);
+      --radius:28px;
+      --radius-sm:18px;
+      --navH:78px;
+      --mx:50vw;
+      --my:50vh;
+      --scrollY:0px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--bg);}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at var(--mx) var(--my), rgba(72,255,226,.12), transparent 26vw),
+        radial-gradient(circle at 18% -10%, rgba(49,184,255,.32), transparent 42vw),
+        radial-gradient(circle at 84% 10%, rgba(255,173,102,.14), transparent 32vw),
+        linear-gradient(145deg, #030610 0%, #07101f 46%, #030610 100%);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.58;
+      z-index:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size:56px 56px;
+      mask-image:radial-gradient(circle at 50% 0%, black, transparent 75%);
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:9999;
+      opacity:.09;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+    }
+
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    ::selection{background:rgba(72,255,226,.25);color:#fff}
+
+    .progress{
+      position:fixed;
+      left:0;top:0;height:3px;width:0%;
+      background:linear-gradient(90deg,var(--cyan),var(--blue),var(--orange));
+      z-index:999;
+      box-shadow:0 0 22px rgba(72,255,226,.7);
+    }
+
+    .cursor,.cursor-dot{
+      display:none;
+      position:fixed;
+      left:0;top:0;
+      pointer-events:none;
+      z-index:998;
+      border-radius:50%;
+      transform:translate(-50%,-50%);
+    }
+    .cursor{width:42px;height:42px;border:1px solid rgba(72,255,226,.55);box-shadow:0 0 40px rgba(49,184,255,.18);transition:width .2s,height .2s,border-color .2s;background:rgba(72,255,226,.035);backdrop-filter:blur(4px)}
+    .cursor-dot{width:6px;height:6px;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+    @media (pointer:fine){.cursor,.cursor-dot{display:block}.cursor.is-hover{width:70px;height:70px;border-color:rgba(255,173,102,.75)}}
+
+    .site-shell{position:relative;z-index:1;}
+    .container{width:min(1180px, calc(100% - 40px));margin-inline:auto}
+    .wide{width:min(1380px, calc(100% - 28px));margin-inline:auto}
+
+    .nav{
+      position:fixed;
+      z-index:100;
+      top:16px;
+      left:50%;
+      transform:translateX(-50%);
+      width:min(1180px, calc(100% - 28px));
+      height:var(--navH);
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(5,9,20,.68);
+      backdrop-filter:blur(22px) saturate(130%);
+      border-radius:999px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 12px 0 20px;
+      box-shadow:0 18px 55px rgba(0,0,0,.35);
+    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:240px}
+    .brand-mark{
+      width:46px;height:46px;border-radius:15px;display:grid;place-items:center;position:relative;overflow:hidden;
+      background:linear-gradient(140deg,rgba(49,184,255,.35),rgba(72,255,226,.12));
+      border:1px solid rgba(72,255,226,.35);
+    }
+    .brand-mark::before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 20deg, transparent, rgba(72,255,226,.7), transparent 35%);animation:spin 4.8s linear infinite;}
+    .brand-mark span{position:relative;font-weight:900;letter-spacing:-.08em;font-size:16px;background:#06111f;border-radius:12px;width:38px;height:38px;display:grid;place-items:center}
+    .brand strong{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;line-height:1.05}
+    .brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+    .nav-links{display:flex;align-items:center;gap:2px;color:#c9dbea;font-size:13px}
+    .nav-links a{padding:10px 12px;border-radius:999px;transition:.25s ease}
+    .nav-links a:hover{background:rgba(255,255,255,.08);color:#fff}
+    .nav-cta{display:flex;align-items:center;gap:8px}
+    .lang{padding:9px 10px;border:1px solid rgba(255,255,255,.1);border-radius:999px;color:#d8e8f5;font-size:12px;background:rgba(255,255,255,.045)}
+    .menu-toggle{display:none;border:0;background:transparent;color:#fff;padding:12px}
+
+    .btn{
+      position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.14);
+      color:#fff;background:rgba(255,255,255,.065);overflow:hidden;isolation:isolate;cursor:pointer;
+      transition:transform .25s ease,border-color .25s ease,background .25s ease;
+    }
+    .btn::before{content:"";position:absolute;inset:-2px;background:radial-gradient(circle at var(--mx) var(--my), rgba(72,255,226,.35), transparent 28%);opacity:.7;z-index:-1;}
+    .btn.primary{background:linear-gradient(135deg, rgba(49,184,255,.9), rgba(72,255,226,.78));color:#03111a;border-color:rgba(255,255,255,.22);font-weight:800;box-shadow:0 12px 44px rgba(49,184,255,.28)}
+    .btn:hover{transform:translateY(-2px);border-color:rgba(72,255,226,.45)}
+    .btn svg{width:18px;height:18px}
+
+    .hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;padding:160px 0 90px;}
+    #electricCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.85;z-index:-1;}
+    .hero-orb{
+      position:absolute;border-radius:50%;filter:blur(34px);opacity:.55;mix-blend-mode:screen;pointer-events:none;will-change:transform;
+    }
+    .orb-a{width:420px;height:420px;background:rgba(49,184,255,.22);right:6%;top:18%;transform:translateY(calc(var(--scrollY) * .08));}
+    .orb-b{width:280px;height:280px;background:rgba(255,173,102,.16);left:4%;bottom:18%;transform:translateY(calc(var(--scrollY) * -.06));}
+
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(360px,.72fr);gap:54px;align-items:center;}
+    .kicker{display:inline-flex;align-items:center;gap:10px;color:#bceeff;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px}
+    .kicker i{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan);animation:pulse 1.5s ease-in-out infinite}
+    .hero h1{font-size:clamp(48px,7vw,106px);line-height:.9;letter-spacing:-.075em;margin:0 0 24px;max-width:920px;}
+    .hero h1 .thin{font-weight:470;color:#d3eaff}
+    .hero h1 .gradient{display:block;background:linear-gradient(90deg,#fff 0%,#8feeff 32%,#31b8ff 56%,#ffbd7e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 42px rgba(49,184,255,.25)}
+    .scramble{position:relative;}
+    .hero p{font-size:clamp(17px,1.6vw,21px);line-height:1.72;color:#bad0df;max-width:760px;margin:0 0 32px;}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:34px}
+    .trust-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#cce7f7;font-size:12px;backdrop-filter:blur(10px)}
+    .chip b{color:#fff}
+    .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+
+    .hero-panel{position:relative;min-height:570px;border:1px solid rgba(255,255,255,.13);border-radius:38px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));box-shadow:var(--shadow);overflow:hidden;transform-style:preserve-3d;}
+    .hero-panel::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 15%,rgba(72,255,226,.18),transparent 36%),radial-gradient(circle at 80% 68%,rgba(49,184,255,.14),transparent 36%);}
+    .hero-panel::after{content:"";position:absolute;inset:1px;border-radius:37px;background:linear-gradient(180deg,rgba(255,255,255,.09),transparent 26%,rgba(0,0,0,.12));pointer-events:none;}
+    .panel-top{position:relative;z-index:2;padding:24px;display:flex;justify-content:space-between;align-items:center;color:#b9d5e6;font-size:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .status{display:inline-flex;align-items:center;gap:8px}.status i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 18px var(--green)}
+    .schematic{position:absolute;inset:76px 18px 18px;z-index:2;}
+    .schematic svg{width:100%;height:100%;display:block;overflow:visible}
+    .wire{stroke-dasharray:10 10;animation:dash 8s linear infinite;filter:drop-shadow(0 0 5px rgba(72,255,226,.45))}
+    .wire.slow{animation-duration:13s}.wire.fast{animation-duration:4.5s}
+    .node{transform-origin:center;animation:pulseNode 2.2s ease-in-out infinite}.node:nth-child(2n){animation-delay:.45s}.node:nth-child(3n){animation-delay:.9s}
+    .panel-card{position:absolute;z-index:4;border:1px solid rgba(255,255,255,.12);background:rgba(4,9,18,.72);backdrop-filter:blur(16px);border-radius:18px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.3);}
+    .panel-card strong{display:block;font-size:24px;letter-spacing:-.04em}.panel-card span{display:block;color:#94afc3;font-size:12px;margin-top:4px}.panel-card.a{left:24px;bottom:32px}.panel-card.b{right:24px;top:112px}.panel-card.c{right:36px;bottom:92px}
+    .scanline{position:absolute;left:0;right:0;top:18%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);z-index:5;opacity:.62;animation:scan 4s ease-in-out infinite;box-shadow:0 0 24px rgba(72,255,226,.7)}
+
+    section{position:relative;padding:112px 0;}
+    .section-head{display:grid;grid-template-columns:.42fr 1fr;gap:44px;align-items:end;margin-bottom:46px}
+    .eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}.section-head h2{font-size:clamp(34px,4.6vw,70px);line-height:.96;letter-spacing:-.06em;margin:0}.section-head p{color:#adc3d2;line-height:1.8;font-size:16px;max-width:660px;margin:0}
+
+    .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+    .pillar{position:relative;min-height:330px;padding:30px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.11);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.035));overflow:hidden;box-shadow:0 22px 65px rgba(0,0,0,.25);transform:translateY(30px);opacity:0;transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1), border-color .3s ease;}
+    .pillar.in{transform:none;opacity:1}.pillar::before{content:"";position:absolute;inset:auto -20% -40% auto;width:220px;height:220px;border-radius:50%;background:rgba(49,184,255,.12);filter:blur(20px);}.pillar:hover{border-color:rgba(72,255,226,.36);transform:translateY(-6px) rotateX(1deg)}
+    .pillar .num{font-size:13px;color:#6fdfff;letter-spacing:.18em;font-weight:900}.pillar h3{font-size:28px;line-height:1.05;letter-spacing:-.045em;margin:18px 0 14px}.pillar p{color:#a9bdca;line-height:1.7;margin:0}.draw{height:96px;margin-top:34px}.draw svg{width:100%;height:100%}.draw path,.draw line,.draw polyline,.draw rect,.draw circle{vector-effect:non-scaling-stroke}
+
+    .ticker-wrap{overflow:hidden;border-block:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);padding:14px 0;margin-top:60px;transform:rotate(-1deg)}
+    .ticker{display:flex;width:max-content;animation:ticker 25s linear infinite;gap:22px;align-items:center;color:#d7edf9;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+    .ticker span{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}.ticker span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 16px var(--orange)}
+
+    .services-wrap{position:relative;}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+    .service-card{min-height:430px;border-radius:34px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(150deg,rgba(255,255,255,.095),rgba(255,255,255,.035));padding:26px;position:relative;overflow:hidden;box-shadow:0 22px 80px rgba(0,0,0,.25);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:border-color .28s ease, transform .16s ease, background .28s ease;}
+    .service-card:hover{border-color:rgba(72,255,226,.34);background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.04));}
+    .service-card::after{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(72,255,226,.22),transparent 28%);opacity:0;transition:opacity .28s ease}.service-card:hover::after{opacity:1}.service-card > *{position:relative;z-index:1}
+    .service-code{width:68px;height:68px;border-radius:22px;border:1px solid rgba(72,255,226,.28);display:grid;place-items:center;font-weight:950;color:#eaffff;background:rgba(49,184,255,.08);box-shadow:inset 0 0 28px rgba(49,184,255,.1);margin-bottom:38px}.service-card h3{font-size:30px;line-height:1.08;letter-spacing:-.055em;margin:0 0 18px}.service-card p{color:#a9bfce;line-height:1.72;margin:0}.service-art{height:128px;margin-top:34px;opacity:.92}.service-art svg{width:100%;height:100%}
+
+    .compliance{border-radius:42px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.035));overflow:hidden;position:relative;box-shadow:var(--shadow)}
+    .compliance-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:0;align-items:stretch;}
+    .compliance-text{padding:48px}.compliance-text h2{font-size:clamp(34px,4vw,62px);line-height:.96;letter-spacing:-.06em;margin:0 0 22px}.compliance-text p{color:#aec4d3;line-height:1.8;margin:0 0 24px}.standard-list{display:flex;flex-wrap:wrap;gap:10px}.standard-list span{padding:12px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.11);background:rgba(0,0,0,.16);color:#dff7ff;font-size:13px;font-weight:800}.compliance-art{min-height:450px;border-left:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden;background:radial-gradient(circle at 48% 40%,rgba(49,184,255,.18),transparent 42%)}
+    .compliance-art svg{position:absolute;inset:0;width:100%;height:100%}.draw-line{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.7s cubic-bezier(.2,.8,.2,1)}.compliance.in .draw-line{stroke-dashoffset:0}
+
+    .choice-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}.choice-main{border-radius:38px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.065);padding:44px;overflow:hidden;position:relative;min-height:460px}.choice-main h2{font-size:clamp(38px,5vw,76px);line-height:.94;letter-spacing:-.07em;margin:0 0 22px}.choice-main p{color:#abc0cf;line-height:1.8;max-width:760px}.choice-list{display:grid;gap:12px;margin-top:30px}.choice-item{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:16px;border-radius:20px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.08);transform:translateX(-20px);opacity:0;transition:.8s cubic-bezier(.2,.8,.2,1)}.choice-item.in{transform:none;opacity:1}.choice-item b{display:block}.choice-item span{color:#99afbf;font-size:14px}.choice-icon{width:44px;height:44px;border-radius:16px;display:grid;place-items:center;background:rgba(72,255,226,.09);border:1px solid rgba(72,255,226,.2);color:var(--cyan)}
+    .cert-card{border-radius:38px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(49,184,255,.12),rgba(255,255,255,.035));padding:28px;position:relative;overflow:hidden}.cert-card h3{font-size:26px;letter-spacing:-.04em;margin:0 0 18px}.cert-row{padding:18px;border-radius:20px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);margin-bottom:12px}.cert-row strong{display:block;color:#fff}.cert-row span{font-size:13px;color:#98afbf}.radar{height:220px;position:relative;border-radius:50%;margin:28px auto 8px;width:220px;border:1px solid rgba(72,255,226,.2);background:repeating-radial-gradient(circle,rgba(72,255,226,.05) 0 1px,transparent 1px 38px)}.radar::before{content:"";position:absolute;inset:50% 50% 0 50%;height:110px;width:2px;background:linear-gradient(var(--cyan),transparent);transform-origin:top;animation:radar 3.2s linear infinite;box-shadow:0 0 18px var(--cyan)}.radar::after{content:"";position:absolute;inset:50%;width:10px;height:10px;background:var(--cyan);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 18px var(--cyan)}
+
+    .gallery{display:grid;grid-template-columns:1.1fr .9fr 1fr;grid-auto-rows:190px;gap:16px}.project{border-radius:30px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035));position:relative;overflow:hidden;padding:20px;min-height:190px;box-shadow:0 18px 55px rgba(0,0,0,.18);transform:translateY(28px);opacity:0;transition:.8s cubic-bezier(.2,.8,.2,1)}.project.in{transform:none;opacity:1}.project.large{grid-row:span 2}.project.wide{grid-column:span 2}.project .label{position:absolute;left:20px;bottom:20px;right:20px}.project b{display:block;font-size:20px;letter-spacing:-.03em}.project span{display:block;color:#9db4c5;font-size:13px;margin-top:6px}.project svg{position:absolute;inset:0;width:100%;height:100%;opacity:.88;transition:.7s ease}.project:hover svg{transform:scale(1.05);opacity:1}.project:hover{border-color:rgba(255,173,102,.34)}
+
+    .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px}.founders{display:grid;gap:16px}.founder{border-radius:34px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.065);padding:24px;display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;position:relative;overflow:hidden}.avatar{width:96px;height:96px;border-radius:28px;background:linear-gradient(135deg,rgba(49,184,255,.32),rgba(72,255,226,.09));border:1px solid rgba(72,255,226,.22);display:grid;place-items:center;font-size:28px;font-weight:950;box-shadow:inset 0 0 38px rgba(49,184,255,.14)}.founder h3{margin:0 0 8px;font-size:26px;letter-spacing:-.04em}.founder p{margin:0;color:#9fb7c8;line-height:1.65;font-size:14px}.founder-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.founder-tags span{font-size:11px;color:#dbf7ff;border:1px solid rgba(255,255,255,.11);background:rgba(0,0,0,.17);padding:7px 9px;border-radius:999px}.about-copy{border-radius:34px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.035));padding:44px;position:relative;overflow:hidden}.about-copy h2{font-size:clamp(34px,4.3vw,70px);line-height:.96;letter-spacing:-.06em;margin:0 0 20px}.about-copy p{color:#aec3d2;line-height:1.8}.cleaning{margin-top:24px;padding:24px;border-radius:24px;background:rgba(49,184,255,.075);border:1px solid rgba(72,255,226,.16)}.cleaning b{display:block;font-size:20px;margin-bottom:10px}
+
+    .contact{padding-bottom:64px}.contact-card{border-radius:44px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.035));box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1fr 1fr}.contact-left{padding:48px}.contact-left h2{font-size:clamp(38px,5vw,78px);line-height:.94;letter-spacing:-.07em;margin:0 0 22px}.contact-left p{color:#aec3d2;line-height:1.8;margin-bottom:28px}.info-grid{display:grid;gap:12px}.info{padding:15px 16px;border-radius:18px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08)}.info small{display:block;color:#7fcfe7;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:900;margin-bottom:5px}.info span{color:#e8f8ff}.contact-form{padding:48px;background:rgba(0,0,0,.16);border-left:1px solid rgba(255,255,255,.08)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;color:#98b0c1;margin:0 0 8px}.field input,.field select,.field textarea{width:100%;border:1px solid rgba(255,255,255,.12);background:rgba(4,9,18,.62);color:#fff;border-radius:16px;padding:14px 15px;outline:none;transition:.2s ease}.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(72,255,226,.55);box-shadow:0 0 0 4px rgba(72,255,226,.08)}textarea{min-height:132px;resize:vertical}.form-note{color:#87a0b2;font-size:12px;line-height:1.6;margin:10px 0 18px}
+
+    footer{border-top:1px solid rgba(255,255,255,.1);padding:36px 0 50px;color:#8fa6b7}.footer-grid{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a{font-size:13px;color:#b7cede}
+
+    .reveal{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}.split-word{display:inline-block;overflow:hidden;vertical-align:bottom}.split-word span{display:inline-block;transform:translateY(110%);opacity:.1;transition:.75s cubic-bezier(.2,.8,.2,1)}.in .split-word span{transform:translateY(0);opacity:1}
+    .parallax{will-change:transform;transform:translate3d(0, calc(var(--p,0px)), 0)}
+
+    @keyframes spin{to{transform:rotate(1turn)}}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.8);opacity:.5}}
+    @keyframes dash{to{stroke-dashoffset:-240}}
+    @keyframes pulseNode{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+    @keyframes scan{0%,100%{transform:translateY(0);opacity:.08}45%,55%{opacity:.7}50%{transform:translateY(380px)}}
+    @keyframes ticker{to{transform:translateX(-50%)}}
+    @keyframes radar{to{transform:rotate(1turn)}}
+
+    @media (max-width: 980px){
+      .nav{height:auto;border-radius:28px;padding:12px 14px}.brand{min-width:0}.nav-links{display:none}.nav-cta .lang{display:none}.menu-toggle{display:block}.hero{padding-top:130px}.hero-grid,.section-head,.compliance-grid,.choice-grid,.about-grid,.contact-card{grid-template-columns:1fr}.hero-panel{min-height:460px}.pillars,.service-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr;grid-auto-rows:230px}.project.large,.project.wide{grid-column:auto;grid-row:auto}.contact-form{border-left:0;border-top:1px solid rgba(255,255,255,.08)}.footer-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.compliance-art{border-left:0;border-top:1px solid rgba(255,255,255,.08)}
+    }
+    @media (max-width: 560px){
+      .container{width:min(100% - 24px, 1180px)}.wide{width:min(100% - 18px, 1380px)}.brand small{display:none}.hero h1{font-size:48px}.hero-panel{min-height:420px}.panel-card.c{display:none}.panel-card.b{right:16px}.panel-card.a{left:16px}.section-head h2,.choice-main h2,.contact-left h2,.about-copy h2{letter-spacing:-.05em}.choice-main,.about-copy,.contact-left,.contact-form,.compliance-text{padding:28px}.founder{grid-template-columns:1fr}.avatar{width:84px;height:84px}.hero-actions .btn{width:100%}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.cursor,.cursor-dot{display:none!important}.reveal,.pillar,.project,.choice-item{opacity:1!important;transform:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="cursor" id="cursor"></div><div class="cursor-dot" id="cursorDot"></div>
+
+  <div class="site-shell">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="brand magnetic" href="#accueil">
+        <span class="brand-mark"><span>FE</span></span>
+        <span><strong>France Electric<br>& Industrial Services</strong><small>Énergie & Fibre Optique</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#normes">Normes</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <span class="lang">FR / EN</span>
+        <a class="btn primary magnetic" href="#contact">Demander un devis</a>
+        <button class="menu-toggle" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+
+    <header class="hero" id="accueil">
+      <canvas id="electricCanvas" aria-hidden="true"></canvas>
+      <div class="hero-orb orb-a"></div><div class="hero-orb orb-b"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker reveal"><i></i> Infrastructure électrique & fibre optique</div>
+          <h1 class="reveal split-title"><span class="thin">L’Excellence</span> <span class="gradient scramble" data-text="Électrique">Électrique</span> <span class="thin">au Service de Vos Projets</span></h1>
+          <p class="reveal">Une équipe de techniciens spécialisés en courants forts BT/MT et courants faibles, forte d’une expérience acquise sur des data centers et chantiers industriels en Europe et aux États-Unis. Nous intervenons en sous-traitance sur l’ensemble du territoire français et européen.</p>
+          <div class="hero-actions reveal">
+            <a class="btn primary magnetic" href="#contact">Demander un devis <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn magnetic" href="#services">Nos services</a>
+          </div>
+          <div class="trust-strip reveal">
+            <span class="chip"><span class="dot"></span><b>+30 ans</b> d’expérience</span>
+            <span class="chip"><span class="dot"></span>Data centers <b>UE & USA</b></span>
+            <span class="chip"><span class="dot"></span><b>IPAF</b> & <b>VCA</b></span>
+            <span class="chip"><span class="dot"></span>Contrôle technique permanent</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal parallax" data-speed="-.08" aria-label="Schéma animé infrastructure">
+          <div class="scanline"></div>
+          <div class="panel-top"><span class="status"><i></i> SYSTEM ONLINE</span><span>BT / MT · FO · DC</span></div>
+          <div class="schematic">
+            <svg viewBox="0 0 520 520" role="img" aria-label="Circuit animé">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#48ffe2"/><stop offset=".55" stop-color="#31b8ff"/><stop offset="1" stop-color="#ffad66"/></linearGradient>
+                <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path class="wire slow" d="M50 92 H160 Q188 92 188 120 V205 Q188 230 212 230 H330 Q358 230 358 258 V430" fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+              <path class="wire" d="M80 430 H158 Q182 430 182 402 V334 Q182 306 210 306 H465" fill="none" stroke="#48ffe2" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+              <path class="wire fast" d="M442 78 V158 Q442 186 414 186 H295 Q265 186 265 216 V355" fill="none" stroke="#ffad66" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+              <path d="M78 140h74v74H78zM322 50h96v96h-96zM306 344h140v92H306zM72 330h74v74H72z" fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+              <g fill="#48ffe2" filter="url(#glow)">
+                <circle class="node" cx="50" cy="92" r="5"/><circle class="node" cx="188" cy="205" r="5"/><circle class="node" cx="330" cy="230" r="5"/><circle class="node" cx="358" cy="430" r="5"/><circle class="node" cx="465" cy="306" r="5"/><circle class="node" cx="442" cy="78" r="5"/><circle class="node" cx="265" cy="355" r="5"/>
+              </g>
+              <g stroke="rgba(255,255,255,.12)" stroke-width="1"><path d="M20 20h80M20 40h42M420 462h80M452 482h48M30 278h50M470 245h35"/></g>
+              <g fill="none" stroke="rgba(72,255,226,.18)" stroke-width="1"><circle cx="260" cy="260" r="190"/><circle cx="260" cy="260" r="116"/><circle cx="260" cy="260" r="52"/></g>
+            </svg>
+          </div>
+          <div class="panel-card a"><strong data-count="30">0</strong><span>ans d’expérience</span></div>
+          <div class="panel-card b"><strong>48h</strong><span>réponse ouvrable</span></div>
+          <div class="panel-card c"><strong>FR / UE</strong><span>interventions B2B</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section id="piliers">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Trois piliers</div>
+          <div>
+            <h2>Pour les environnements critiques</h2>
+            <p>Un positionnement clair: exécution technique, encadrement senior et sécurité certifiée, avec un rendu visuel haut de gamme adapté au B2B industriel.</p>
+          </div>
+        </div>
+        <div class="pillars">
+          <article class="pillar tilt"><span class="num">01</span><h3>Expertise technique</h3><p>Courants forts BT/MT, courants faibles, fibre optique, chemins de câbles, armoires électriques et racks techniques.</p><div class="draw"><svg viewBox="0 0 300 100"><path d="M10 70 C80 10 130 90 190 34 S270 18 292 66" fill="none" stroke="#48ffe2" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10"/><circle cx="64" cy="40" r="8" fill="none" stroke="#31b8ff" stroke-width="3"/><circle cx="205" cy="30" r="8" fill="none" stroke="#ffad66" stroke-width="3"/><path d="M20 82h260" stroke="rgba(255,255,255,.16)"/></svg></div></article>
+          <article class="pillar tilt"><span class="num">02</span><h3>Encadrement senior</h3><p>Chantiers suivis par un responsable technique avec plus de 30 ans d’expérience en data centers et environnements industriels.</p><div class="draw"><svg viewBox="0 0 300 100"><rect x="26" y="20" width="72" height="62" rx="14" fill="none" stroke="#31b8ff" stroke-width="3"/><path d="M126 32h148M126 52h100M126 72h130" stroke="#48ffe2" stroke-width="3" stroke-linecap="round"/><path d="M44 54l12 12 26-32" stroke="#ffad66" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></article>
+          <article class="pillar tilt"><span class="num">03</span><h3>Sécurité certifiée</h3><p>Équipe certifiée IPAF et VCA, EPI systématiques et respect des normes françaises et européennes en vigueur.</p><div class="draw"><svg viewBox="0 0 300 100"><path d="M150 10l76 26v28c0 39-50 55-76 62-26-7-76-23-76-62V36l76-26z" fill="rgba(72,255,226,.04)" stroke="#48ffe2" stroke-width="3"/><path d="M118 56l22 20 44-48" stroke="#ffad66" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></article>
+        </div>
+      </div>
+      <div class="ticker-wrap"><div class="ticker"><span>NF C 15-100</span><span>NF C 13-100 / 13-200</span><span>NF C 18-510</span><span>Qualifelec</span><span>Consuel</span><span>IPAF</span><span>VCA</span><span>BT / MT</span><span>Fibre optique</span><span>Data centers</span><span>NF C 15-100</span><span>NF C 13-100 / 13-200</span><span>NF C 18-510</span><span>Qualifelec</span><span>Consuel</span><span>IPAF</span><span>VCA</span><span>BT / MT</span><span>Fibre optique</span><span>Data centers</span></div></div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Nos services</div>
+          <div>
+            <h2>Solutions techniques & infrastructures</h2>
+            <p>Nous intervenons comme sous-traitant technique pour les entreprises générales, intégrateurs, data centers, chantiers techniques et sites industriels nécessitant une exécution rigoureuse, traçable et conforme.</p>
+          </div>
+        </div>
+        <div class="service-grid services-wrap">
+          <article class="service-card magnetic"><div class="service-code">BT</div><h3>Courants Forts — Tirage & Raccordement BT/MT</h3><p>Tirage de câbles de puissance, pose de chemins de câbles, raccordement d’armoires électriques, PDU et mise à la terre pour équipements sensibles.</p><div class="service-art"><svg viewBox="0 0 320 130"><path d="M20 96h280" stroke="rgba(255,255,255,.12)"/><path class="wire" d="M24 96 C82 24 124 125 178 58 S256 38 300 92" fill="none" stroke="#48ffe2" stroke-width="4" stroke-linecap="round"/><rect x="218" y="24" width="54" height="72" rx="12" fill="rgba(49,184,255,.08)" stroke="#31b8ff"/><path d="M236 46h18M236 60h18M236 74h18" stroke="#ffad66" stroke-width="3" stroke-linecap="round"/></svg></div></article>
+          <article class="service-card magnetic"><div class="service-code">FO</div><h3>Courants Faibles & Fibre Optique</h3><p>Fibre optique haute densité, soudure par fusion, tests OTDR, câblage structuré cuivre CAT 5, CAT 6 et CAT 8, avec cable management propre en baie.</p><div class="service-art"><svg viewBox="0 0 320 130"><defs><linearGradient id="fiber" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#31b8ff"/><stop offset=".5" stop-color="#48ffe2"/><stop offset="1" stop-color="#ffad66"/></linearGradient></defs><path d="M28 32 C92 88 128 0 184 58 S252 122 296 38" fill="none" stroke="url(#fiber)" stroke-width="5" stroke-linecap="round"/><path d="M28 70 C92 126 128 38 184 96 S252 160 296 76" fill="none" stroke="rgba(72,255,226,.32)" stroke-width="2"/><circle cx="184" cy="58" r="18" fill="rgba(255,255,255,.05)" stroke="#48ffe2"/><path d="M174 58h20" stroke="#fff" stroke-linecap="round"/></svg></div></article>
+          <article class="service-card magnetic"><div class="service-code">DC</div><h3>Infrastructure Data Centers & Chantiers Techniques</h3><p>Câblage structuré, assemblage de racks, cheminements de câbles et accompagnement technique jusqu’à la livraison sur data centers, sites industriels et chantiers complexes.</p><div class="service-art"><svg viewBox="0 0 320 130"><rect x="46" y="18" width="70" height="94" rx="12" fill="rgba(255,255,255,.04)" stroke="#31b8ff"/><rect x="204" y="18" width="70" height="94" rx="12" fill="rgba(255,255,255,.04)" stroke="#31b8ff"/><path d="M72 42h18M72 62h18M72 82h18M230 42h18M230 62h18M230 82h18" stroke="#48ffe2" stroke-width="3" stroke-linecap="round"/><path class="wire fast" d="M116 48h34c20 0 20 34 40 34h14M116 82h88" stroke="#ffad66" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="normes">
+      <div class="container">
+        <div class="compliance reveal">
+          <div class="compliance-grid">
+            <div class="compliance-text">
+              <div class="eyebrow">Normes & conformité</div>
+              <h2>Exécution conforme, documentation claire.</h2>
+              <p>Travaux réalisés conformément aux normes françaises et européennes en vigueur, avec documentation technique et accompagnement à la recette lorsque requis.</p>
+              <div class="standard-list"><span>NF C 15-100</span><span>NF C 13-100</span><span>NF C 13-200</span><span>NF C 18-510</span><span>Qualifelec</span></div>
+            </div>
+            <div class="compliance-art" aria-hidden="true">
+              <svg viewBox="0 0 600 450">
+                <defs><linearGradient id="comp" x1="0" x2="1"><stop stop-color="#48ffe2"/><stop offset=".5" stop-color="#31b8ff"/><stop offset="1" stop-color="#ffad66"/></linearGradient></defs>
+                <path class="draw-line" d="M64 360V92h148v92h128V72h192v280H388v-96H244v104H64z" fill="none" stroke="url(#comp)" stroke-width="4" stroke-linejoin="round"/>
+                <g stroke="rgba(255,255,255,.14)"><path d="M0 90h600M0 180h600M0 270h600M0 360h600M100 0v450M200 0v450M300 0v450M400 0v450M500 0v450"/></g>
+                <g fill="rgba(72,255,226,.14)" stroke="#48ffe2"><circle cx="64" cy="360" r="9"/><circle cx="212" cy="92" r="9"/><circle cx="340" cy="184" r="9"/><circle cx="532" cy="72" r="9"/><circle cx="388" cy="256" r="9"/></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="choisir">
+      <div class="container choice-grid">
+        <div class="choice-main reveal">
+          <div class="eyebrow">Pourquoi nous choisir ?</div>
+          <h2>Contrôle effectif et permanent.</h2>
+          <p>Le contrôle effectif et permanent de nos chantiers est assuré par notre responsable technique, fort de plus de 30 ans d’expérience en travaux électriques, dont des interventions en data centers en Europe et aux États-Unis.</p>
+          <div class="choice-list">
+            <div class="choice-item"><div class="choice-icon">01</div><div><b>Responsabilité unique</b><span>Un seul interlocuteur technique, du devis à la recette.</span></div></div>
+            <div class="choice-item"><div class="choice-icon">02</div><div><b>Décision rapide sur site</b><span>Expertise senior sur les chantiers critiques.</span></div></div>
+            <div class="choice-item"><div class="choice-icon">03</div><div><b>Qualité reproductible</b><span>Standards éprouvés en environnements hyperscale.</span></div></div>
+          </div>
+        </div>
+        <aside class="cert-card reveal parallax" data-speed=".06">
+          <h3>Certifications opérationnelles</h3>
+          <div class="cert-row"><strong>IPAF PAL OP/2420968</strong><span>3a / 3b — 30/09/2028</span></div>
+          <div class="cert-row"><strong>VCA B-VCA E0025664.0E20AEE</strong><span>Valable jusqu’au 23/11/2035</span></div>
+          <div class="radar"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="realisations">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Nos réalisations</div>
+          <div><h2>Environnements critiques, présentés sans compromis NDA.</h2><p>Exemples de cheminement, tirage, raccordement, mise à la terre et câblage structuré. Les sites et clients sont présentés de manière générique afin de respecter les contraintes NDA.</p></div>
+        </div>
+        <div class="gallery">
+          <article class="project large"><svg viewBox="0 0 400 400"><defs><linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102a3d"/><stop offset="1" stop-color="#07101f"/></linearGradient></defs><rect width="400" height="400" fill="url(#p1)"/><path d="M56 310h288M84 96h232v174H84zM118 130h164M118 166h164M118 202h164M118 238h164" stroke="#48ffe2" stroke-width="5" opacity=".55"/><path d="M74 332c70-70 130 42 252-42" fill="none" stroke="#ffad66" stroke-width="4" stroke-dasharray="10 12"/></svg><div class="label"><b>Cheminement technique</b><span>Data center · Chemins de câbles · Mise à la terre</span></div></article>
+          <article class="project"><svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#07111f"/><path d="M40 160C110 45 160 195 236 76s122 58 130 82" fill="none" stroke="#48ffe2" stroke-width="6" stroke-linecap="round"/><circle cx="236" cy="76" r="18" fill="none" stroke="#ffad66" stroke-width="4"/></svg><div class="label"><b>Tirage de câbles</b><span>BT / MT · Armoires · PDU</span></div></article>
+          <article class="project"><svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#06101c"/><g fill="none" stroke="#31b8ff" stroke-width="3"><rect x="70" y="34" width="92" height="150" rx="14"/><rect x="238" y="34" width="92" height="150" rx="14"/></g><path d="M162 74h76M162 110h76M162 146h76" stroke="#48ffe2" stroke-width="4" stroke-dasharray="8 10"/></svg><div class="label"><b>Racks techniques</b><span>Assemblage · Câblage structuré</span></div></article>
+          <article class="project wide"><svg viewBox="0 0 720 220"><rect width="720" height="220" fill="#07101f"/><path d="M46 158h600M92 70v88M164 70v88M236 70v88M308 70v88M380 70v88M452 70v88M524 70v88" stroke="rgba(255,255,255,.14)" stroke-width="2"/><path d="M46 158C160 42 220 210 342 92S520 30 646 140" fill="none" stroke="#48ffe2" stroke-width="5"/><path d="M46 178C160 62 220 230 342 112S520 50 646 160" fill="none" stroke="#ffad66" stroke-width="3" opacity=".72"/></svg><div class="label"><b>Fibre optique haute densité</b><span>Soudure fusion · Tests OTDR · Cable management</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="container about-grid">
+        <div class="founders reveal">
+          <article class="founder"><div class="avatar">NI</div><div><h3>Neculai Ionuț</h3><p>Fondateur de France Electric & Industrial Services. Qualifié « Électricien dans le bâtiment », avec traduction assermentée en français.</p><div class="founder-tags"><span>Fondateur</span><span>BT / MT</span></div></div></article>
+          <article class="founder"><div class="avatar">IG</div><div><h3>Iulian Grigore</h3><p>Ingénieur électromécanicien et responsable technique, avec plus de 30 ans d’expérience en travaux électriques, data centers en Europe et aux États-Unis.</p><div class="founder-tags"><span>Ingénieur</span><span>IPAF</span><span>VCA</span><span>Electrical Safety & Quality</span></div></div></article>
+        </div>
+        <div class="about-copy reveal">
+          <div class="eyebrow">À propos</div>
+          <h2>L’Excellence Technique au Cœur des Infrastructures Critiques</h2>
+          <p>France Electric & Industrial Services est une société récemment créée, portée par une équipe aux compétences éprouvées à l’international. Nous sommes spécialisés dans les solutions d’infrastructure électrique et numérique de haute complexité.</p>
+          <div class="cleaning"><b>Division partenaire : France Cleaning Industry</b><p>Pour les besoins de nettoyage technique, logistique chantier et préparation OPR, notre écosystème intègre également France Cleaning Industry, dédié aux environnements BTP, industriels et data centers.</p><a class="btn magnetic" href="https://francecleaningindustry.com">Découvrir France Cleaning Industry</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-card reveal">
+        <div class="contact-left">
+          <div class="eyebrow">Contact</div>
+          <h2>Demandez un devis gratuit pour votre projet</h2>
+          <p>Décrivez votre besoin technique. Le formulaire est préparé pour l’envoi email et la confirmation automatique dès que l’adresse officielle sera ajoutée.</p>
+          <div class="info-grid">
+            <div class="info"><small>Réponse</small><span>48 heures ouvrables après analyse</span></div>
+            <div class="info"><small>Téléphone</small><span>+33 (0)6 88 27 28 88</span></div>
+            <div class="info"><small>Email</small><span>contact@france-electric-services.fr</span></div>
+            <div class="info"><small>Siège social</small><span>17 Rue du Palais, 01600 Trévoux, France</span></div>
+            <div class="info"><small>SIRET / TVA</small><span>10397213900010 · FR28103972139</span></div>
+          </div>
+        </div>
+        <form class="contact-form" onsubmit="event.preventDefault(); this.querySelector('.form-note').textContent='Démo visuelle: connectez ce formulaire à votre solution email / CRM.';">
+          <div class="form-row"><div class="field"><label>Nom de l’entreprise</label><input placeholder="Entreprise" /></div><div class="field"><label>Nom et prénom</label><input placeholder="Votre nom" /></div></div>
+          <div class="form-row"><div class="field"><label>E-mail professionnel</label><input type="email" placeholder="email@entreprise.fr" /></div><div class="field"><label>Téléphone</label><input placeholder="+33 ..." /></div></div>
+          <div class="field"><label>Type de projet</label><select><option>Tirage de câbles (BT/MT)</option><option>Soudure et raccordement fibre optique</option><option>Infrastructure data center (racks / cheminement)</option><option>Autre</option></select></div>
+          <div class="field"><label>Lieu de l’intervention</label><input placeholder="Ville / site / région" /></div>
+          <div class="field"><label>Description du projet</label><textarea placeholder="Décrivez votre besoin technique..."></textarea></div>
+          <p class="form-note">Tous types de fichiers acceptés, taille maximale 50 MB. En soumettant ce formulaire, j’accepte que les informations saisies soient exploitées dans le cadre de la demande de devis.</p>
+          <button class="btn primary magnetic" type="submit">Envoyer la demande</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-grid">
+        <div><strong>FRANCE ELECTRIC & INDUSTRIAL SERVICES</strong><br><span>Sous-traitance électrique et fibre optique pour data centers, chantiers techniques et sites industriels critiques. France & Union européenne.</span></div>
+        <div class="footer-links"><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#contact">Contact</a><a href="#">Mentions Légales</a><a href="#">Politique RGPD</a></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const progress = document.getElementById('progress');
+      const cursor = document.getElementById('cursor');
+      const cursorDot = document.getElementById('cursorDot');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let mouseX = innerWidth/2, mouseY = innerHeight/2, cx = mouseX, cy = mouseY;
+
+      window.addEventListener('pointermove', e => {
+        mouseX = e.clientX; mouseY = e.clientY;
+        root.style.setProperty('--mx', mouseX + 'px');
+        root.style.setProperty('--my', mouseY + 'px');
+      }, {passive:true});
+
+      function cursorLoop(){
+        cx += (mouseX - cx) * .18; cy += (mouseY - cy) * .18;
+        if(cursor){ cursor.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; cursorDot.style.transform = `translate(${mouseX}px,${mouseY}px) translate(-50%,-50%)`; }
+        requestAnimationFrame(cursorLoop);
+      }
+      if(!reduceMotion) cursorLoop();
+
+      document.querySelectorAll('a,button,.magnetic,.service-card').forEach(el=>{
+        el.addEventListener('mouseenter',()=>cursor && cursor.classList.add('is-hover'));
+        el.addEventListener('mouseleave',()=>cursor && cursor.classList.remove('is-hover'));
+      });
+
+      document.querySelectorAll('.magnetic').forEach(el => {
+        el.addEventListener('pointermove', e => {
+          if(matchMedia('(pointer:fine)').matches && !reduceMotion){
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left - r.width/2) * .18;
+            const y = (e.clientY - r.top - r.height/2) * .18;
+            el.style.transform = `translate(${x}px,${y}px)`;
+          }
+        });
+        el.addEventListener('pointerleave', () => el.style.transform = '');
+      });
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('in');
+            if(entry.target.querySelectorAll){
+              entry.target.querySelectorAll('.choice-item').forEach((el,i)=>setTimeout(()=>el.classList.add('in'), i*120));
+            }
+            if(entry.target.matches('.panel-card') || entry.target.closest('.hero-panel')) runCounters(entry.target.closest('.hero-panel') || entry.target);
+          }
+        });
+      }, {threshold:.16, rootMargin:'0px 0px -8% 0px'});
+      document.querySelectorAll('.reveal,.pillar,.project,.compliance,.choice-main,.hero-panel').forEach(el => observer.observe(el));
+
+      function splitWords(){
+        document.querySelectorAll('.split-title').forEach(el=>{
+          [...el.childNodes].forEach(node=>{
+            if(node.nodeType===3){
+              const words=node.textContent.split(/(\s+)/).map(w=> w.trim()?`<span class="split-word"><span>${w}</span></span>`:w).join('');
+              const temp=document.createElement('span'); temp.innerHTML=words; node.replaceWith(...temp.childNodes);
+            }
+          });
+          el.querySelectorAll('.split-word span').forEach((s,i)=>s.style.transitionDelay=(i*55)+'ms');
+        });
+      }
+      splitWords();
+
+      function runCounters(scope=document){
+        scope.querySelectorAll('[data-count]').forEach(el=>{
+          if(el.dataset.done) return; el.dataset.done='1';
+          const target = +el.dataset.count; let start = 0; const dur = 1100; const t0 = performance.now();
+          function tick(t){
+            const p = Math.min(1,(t-t0)/dur); const eased = 1 - Math.pow(1-p,3);
+            el.textContent = Math.round(start + target*eased) + '+';
+            if(p<1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      const scramble = document.querySelector('.scramble');
+      if(scramble && !reduceMotion){
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#*+-/';
+        const original = scramble.dataset.text;
+        let frame = 0;
+        function scr(){
+          frame++;
+          scramble.textContent = original.split('').map((ch,i)=> i < frame/3 ? ch : chars[Math.floor(Math.random()*chars.length)]).join('');
+          if(frame < original.length*3) requestAnimationFrame(scr); else scramble.textContent = original;
+        }
+        setTimeout(scr, 520);
+      }
+
+      document.querySelectorAll('.service-card,.tilt').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          if(!matchMedia('(pointer:fine)').matches || reduceMotion) return;
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          const ry = ((x/r.width)-.5)*7; const rx = -((y/r.height)-.5)*7;
+          card.style.setProperty('--rx', rx+'deg'); card.style.setProperty('--ry', ry+'deg');
+          card.style.setProperty('--x', x+'px'); card.style.setProperty('--y', y+'px');
+        });
+        card.addEventListener('pointerleave',()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');});
+      });
+
+      function onScroll(){
+        const y = scrollY || pageYOffset;
+        const h = document.documentElement.scrollHeight - innerHeight;
+        const p = h ? y/h : 0;
+        progress.style.width = (p*100).toFixed(2)+'%';
+        root.style.setProperty('--scrollY', y + 'px');
+        document.querySelectorAll('.parallax').forEach(el=>{
+          const speed = parseFloat(el.dataset.speed || .05);
+          const rect = el.getBoundingClientRect();
+          const local = (rect.top - innerHeight/2) * speed;
+          el.style.setProperty('--p', local.toFixed(1)+'px');
+        });
+      }
+      addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+      const canvas = document.getElementById('electricCanvas');
+      const ctx = canvas.getContext('2d');
+      let w,h,dpr,particles=[];
+      function resize(){
+        dpr = Math.min(devicePixelRatio || 1, 2);
+        w = canvas.width = Math.floor(innerWidth*dpr); h = canvas.height = Math.floor(innerHeight*dpr);
+        canvas.style.width = innerWidth+'px'; canvas.style.height = innerHeight+'px';
+        const count = Math.min(120, Math.floor(innerWidth/12));
+        particles = Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.32*dpr,vy:(Math.random()-.5)*.32*dpr,r:(Math.random()*1.8+0.7)*dpr,a:Math.random()}));
+      }
+      addEventListener('resize', resize); resize();
+      function canvasLoop(){
+        if(reduceMotion) return;
+        ctx.clearRect(0,0,w,h);
+        const grad = ctx.createRadialGradient(mouseX*dpr, mouseY*dpr, 0, mouseX*dpr, mouseY*dpr, Math.min(w,h)*.45);
+        grad.addColorStop(0,'rgba(72,255,226,.14)'); grad.addColorStop(1,'rgba(72,255,226,0)');
+        ctx.fillStyle=grad; ctx.fillRect(0,0,w,h);
+        for(let i=0;i<particles.length;i++){
+          const p=particles[i]; p.x+=p.vx; p.y+=p.vy; p.a+=.01;
+          if(p.x<0||p.x>w)p.vx*=-1; if(p.y<0||p.y>h)p.vy*=-1;
+          ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=`rgba(150,235,255,${.18+Math.sin(p.a)*.08})`; ctx.fill();
+          for(let j=i+1;j<particles.length;j++){
+            const q=particles[j]; const dx=p.x-q.x, dy=p.y-q.y, dist=Math.hypot(dx,dy);
+            if(dist<125*dpr){
+              ctx.strokeStyle=`rgba(72,255,226,${(1-dist/(125*dpr))*0.13})`; ctx.lineWidth=1*dpr; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(canvasLoop);
+      }
+      canvasLoop();
+    })();
+  </script>
+</body>
+</html>
